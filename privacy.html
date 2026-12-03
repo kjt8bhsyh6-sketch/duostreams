@@ -111,14 +111,14 @@ footer nav ul { margin-top: 0.5rem; }
 
     <h2>What the developer collects</h2>
     <p>The developer does not collect, receive, or store your information on any server of the developer’s. Duo Streams has no developer backend, no analytics, no advertising, and no crash-reporting software of its own. Per the WebRTC component’s own privacy manifest, it collects no data and does no tracking.</p>
-    <p>That does not mean no data moves at all. To sign in and stream a game, the app stores some information on your iPhone and sends some information to Microsoft, to your own console, and to a Google STUN server, as described below. The developer does not get a copy.</p>
+    <p>That does not mean no data moves at all. To sign in and stream a game, the app stores some information on your iPhone and sends some information to Microsoft and to your own console, as described below. The developer does not get a copy.</p>
 
     <h2>Information stored on your iPhone</h2>
     <p>The app stores the following on the device only:</p>
     <ul>
       <li><strong>Sign-in tokens</strong> for your Microsoft / Xbox account, in the iOS Keychain, so you can stay signed in. These are saved after you sign in, either in the app or with Safari.</li>
-      <li><strong>Settings you choose</strong>, in iOS UserDefaults, including stream quality, whether the microphone is on, and the optional External port used for play away from home (default 9002).</li>
-      <li><strong>Small flags</strong>, also in UserDefaults, such as whether you have dismissed setup help or the one-time cellular note, and a random per-install identifier. That identifier is created on the device. During a stream it is sent only to your own console, over the direct peer-to-peer stream channel, so the console can recognize this installation. It is never sent to the developer, and the app does not write it to connection logs. Microsoft would see it only if that connection were relayed through Microsoft’s network; the app does not send it to Microsoft directly.</li>
+      <li><strong>Settings you choose</strong>, in iOS UserDefaults, including stream quality and whether the microphone is on.</li>
+      <li><strong>Small flags</strong>, also in UserDefaults, such as whether you have dismissed setup help, and a random per-install identifier. That identifier is created on the device. During a stream it is sent only to your own console, over the direct peer-to-peer stream channel, so the console can recognize this installation. It is never sent to the developer, and the app does not write it to connection logs. Microsoft would see it only if that connection were relayed through Microsoft’s network; the app does not send it to Microsoft directly.</li>
       <li><strong>Connection logs</strong> stay on the device. They are not uploaded. If a connection fails, you can tap “Copy details” to copy a short summary (the step, server state, error code, and connection counts) to the clipboard. Addresses and sign-in information are not included. Nothing is copied unless you tap that control.</li>
     </ul>
     <p>This on-device storage is used only to run the app: keep you signed in, remember your settings, help you finish setup, and connect to your console.</p>
@@ -131,36 +131,30 @@ footer nav ul { margin-top: 0.5rem; }
     <p>Microsoft handles this information under the <a href="https://privacy.microsoft.com/privacystatement">Microsoft Privacy Statement</a>. To review or revoke app access, use your <a href="https://account.microsoft.com/privacy">Microsoft account privacy settings</a>.</p>
 
     <h3>Your own Xbox console</h3>
-    <p>During a stream, game video and audio, and your controller or on-screen-pad input, travel directly between this iPhone and your own console. On your home network that path is local. If you set up the optional away-from-home path (a port forward you create on your own router, UDP and TCP 9002 by default), the stream still goes to your own console. The developer does not operate a relay, cloud, or server in the middle.</p>
+    <p>During a stream, game video and audio, and your controller or on-screen-pad input, travel directly between this iPhone and your own console. On your home network that path is local. The developer does not operate a relay, cloud, or server in the middle.</p>
     <p>The microphone is off by default. iOS asks for microphone permission only when you turn on Enable Microphone in the app's Settings. If you allow access, your voice is sent only to your own console during a stream, for party or game chat. Nothing is recorded or stored. If you do not allow access, or you turn the microphone off in Settings, no voice is sent.</p>
-
-    <h3>Google STUN server</h3>
-    <p>When the app sets up a stream, it contacts Google’s public STUN server at <strong>stun.l.google.com</strong> on port 19302. That server sees this iPhone’s IP address, in real time, so the app can find a connection path to your console. The developer does not receive or keep that address. Google’s handling of information is described in the <a href="https://policies.google.com/privacy">Google Privacy Policy</a>.</p>
 
     <h3>Apple</h3>
     <p>You download the app from Apple (the App Store or TestFlight). Apple may process install, purchase, and (if you choose to share them in iOS Settings) crash or analytics reports under the <a href="https://www.apple.com/legal/privacy/">Apple Customer Privacy Policy</a>. Duo Streams does not include its own crash or analytics software.</p>
 
     <h3>Local network</h3>
-    <p>With your permission, the app can use your local network to look for consoles on your Wi-Fi (Bonjour and UDP discovery) and to send a Wake-on-LAN packet (UDP port 5050) to your console. iOS will ask for local network permission. The app never uses the camera; iOS may list a camera string because the streaming component references camera APIs.</p>
-
-    <h3>Tailscale</h3>
-    <p>Help includes an optional, text-only walkthrough for Tailscale, a third-party app you would install yourself. Duo Streams does not include Tailscale software and does not contact Tailscale.</p>
+    <p>With your permission, the app can use your local network to look for consoles on your Wi-Fi and to send a Wake-on-LAN packet to your console. To look for consoles, it sends a small UDP discovery message (port 5050) to the addresses on your Wi-Fi network and listens for replies. iOS will ask for local network permission. The app never uses the camera; iOS may list a camera string because the streaming component references camera APIs.</p>
 
     <h2>How this information is used</h2>
     <ul>
       <li>To sign you in and keep you signed in on this iPhone.</li>
       <li>To list your consoles and start a Remote Play session with your own console.</li>
       <li>To carry video, audio, and controller input between this iPhone and your console.</li>
-      <li>To find a connection path (including the Google STUN server described above).</li>
-      <li>To remember your settings and whether you have already seen help or the cellular note.</li>
+      <li>To find a connection path on your home network to your own console.</li>
+      <li>To remember your settings and whether you have already seen help.</li>
       <li>To send a wake packet on your local network, if you ask the app to.</li>
     </ul>
     <p>The developer does not use this information for advertising, profiling, or resale.</p>
 
     <h2>Third parties and protection of your data</h2>
-    <p>The developer does not share user data with any third party. Microsoft, Google, and Apple receive information only because you use their services through the app, and they handle it under their own privacy statements.</p>
-    <p>The only third parties the app contacts for these features are Microsoft, Apple, and, for the STUN path, Google, plus your own console on your network. The developer does not share your data with analytics tools, advertising networks, or other SDKs for those purposes. Support email is handled by William Jenkins personally. No company receives data from this app.</p>
-    <p>Microsoft, Apple, and Google handle the information they receive under their own privacy statements, linked in this policy. Those statements describe how they protect personal data. The developer does not operate those services and cannot change their practices. You should read their statements, because their terms govern what they receive.</p>
+    <p>The developer does not share user data with any third party. Microsoft and Apple receive information only because you use their services through the app, and they handle it under their own privacy statements.</p>
+    <p>The only third parties the app contacts for these features are Microsoft and Apple, plus your own console on your network. The developer does not share your data with analytics tools, advertising networks, or other SDKs for those purposes. Support email is handled by William Jenkins personally. No company receives data from this app.</p>
+    <p>Microsoft and Apple handle the information they receive under their own privacy statements, linked in this policy. Those statements describe how they protect personal data. The developer does not operate those services and cannot change their practices. You should read their statements, because their terms govern what they receive.</p>
 
     <h2>Sale, ads, and tracking</h2>
     <p>The developer does not sell your data, does not show ads in Duo Streams, and does not track you across other companies’ apps or websites. The app’s privacy manifest declares that it does not track (NSPrivacyTracking is false) and lists no collected data types for the developer.</p>
@@ -192,7 +186,7 @@ footer nav ul { margin-top: 0.5rem; }
 
     <h2>Not affiliated with Microsoft or Apple</h2>
     <p>Duo Streams is an independent app. It is not affiliated with, endorsed by, or sponsored by Microsoft Corporation or Apple Inc. Microsoft is not involved in or responsible for this app. Please send questions and support requests to the Duo Streams developer, not Microsoft.</p>
-    <p class="disclaimer">Microsoft, Xbox, Xbox One, Xbox Series S, and Xbox Series X are trademarks of the Microsoft group of companies. Apple, iPhone, and iPhone Duo are trademarks of Apple Inc. Tailscale is a trademark of its owner. Duo Streams is not affiliated with Tailscale.</p>
+    <p class="disclaimer">Microsoft, Xbox, Xbox One, Xbox Series S, and Xbox Series X are trademarks of the Microsoft group of companies. Apple, iPhone, and iPhone Duo are trademarks of Apple Inc.</p>
 
   </main>
   <footer>
